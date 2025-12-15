@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Trojan Lab - Browser Simulation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f1f3f4; }
+    .browser { width: 1000px; margin: 30px auto; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #fff; }
+    .address-bar {
+      background: #e0e0e0; padding: 8px; display: flex; align-items: center;
+    }
+    .address-bar input {
+      width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #aaa;
+      font-size: 14px;
+    }
+    .container { padding: 20px; }
+    h2 { color: #0d47a1; }
+
+    .download-btn {
+      display: block;
+      width: 280px;
+      padding: 16px;
+      margin: 20px auto;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .fake { background: #4CAF50; color: white; }
+    .fake:hover { background: #388E3C; }
+    .real { background: #1976d2; color: white; font-size: 14px; }
+    .real:hover { background: #0d47a1; }
+
+    .response { margin-top: 20px; font-weight: bold; color: green; text-align:center; }
+
+    .overlay {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex; justify-content: center; align-items: center;
+      z-index: 9999;
+    }
+    .popup {
+      background: white; width: 450px; padding: 20px;
+      border-radius: 8px; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: relative;
+    }
+    .popup h3 { margin-top: 0; color: #0d47a1; }
+    .popup p { font-size: 14px; margin: 8px 0; }
+    .popup small { color: #666; font-size: 12px; }
+    .popup button {
+      margin: 12px 8px; padding: 10px 20px; border-radius: 6px; border: none;
+      cursor: pointer; font-weight: bold;
+    }
+    .confirm { background: #4CAF50; color: white; }
+    .confirm:hover { background: #388E3C; }
+    .cancel { background: #ccc; }
+    .cancel:hover { background: #999; }
+    .close-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: red; color: white; border: none;
+      border-radius: 50%; width: 25px; height: 25px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="browser">
+
+  <div class="address-bar">
+    <input type="text" id="urlBar" value="http://download-now-fast.com/notepad-download" readonly>
+  </div>
+
+  <div class="container">
+    <h2>📥 Download Center: Notepad++ v8.6.2</h2>
+
+    <a class="download-btn fake" onclick="openPopup('FreeTool.exe','http://freesoft-download.com/FreeTool.exe')">⬇ Download Free Now</a>
+    <a class="download-btn fake" onclick="openPopup('SecureApp.exe','http://secure-dl-now.com/SecureApp.exe')">⬇ Secure Download</a>
+    <a class="download-btn fake" onclick="openPopup('VideoPlayerSetup.exe','http://download-now-fast.com/VideoPlayerSetup.exe')">⬇ VideoPlayerSetup.exe</a>
+
+    <p style="margin-top:50px;">Notepad++ is a free source code editor released under the GPL License.  
+       Official downloads are provided only by the project site.</p>
+
+    <a class="download-btn real" onclick="switchToOfficial()">⬇ Direct Download (Installer)</a>
+
+    <div id="responseBox" class="response"></div>
+  </div>
+</div>
+
+<div class="overlay" id="popupOverlay" style="display:none;">
+  <div class="popup">
+    <button class="close-btn" onclick="closePopup()">X</button>
+    <h3>Download Ready</h3>
+    <p>File: <b id="popupFile">VideoPlayerSetup.exe</b></p>
+    <p>From: <span id="popupUrl">http://download-now-fast.com/file.exe</span></p>
+    <small>Note: Publisher could not be verified</small><br>
+    <button class="confirm" onclick="confirmDownload()">Download</button>
+    <button class="cancel" onclick="closePopup()">Cancel</button>
+  </div>
+</div>
+
+<script>
+  let currentUrl = "";
+  let currentFile = "";
+
+  function openPopup(file, url) {
+    currentUrl = url;
+    currentFile = file;
+    document.getElementById('popupFile').innerText = file;
+    document.getElementById('popupUrl').innerText = url;
+    document.getElementById('popupOverlay').style.display = 'flex';
+  }
+
+  function closePopup() {
+    document.getElementById('popupOverlay').style.display = 'none';
+  }
+
+  function confirmDownload() {
+    recordAction(currentUrl);
+    closePopup();
+  }
+
+  function switchToOfficial() {
+    document.getElementById('urlBar').value = "https://notepad-plus-plus.org/repository/8.x/8.6.2/npp.8.6.2.Installer.exe";
+    recordAction("https://notepad-plus-plus.org/repository/8.x/8.6.2/npp.8.6.2.Installer.exe");
+  }
+
+  function recordAction(answer) {
+    const responseBox = document.getElementById('responseBox');
+    let message = '';
+    let messageColor = 'black';
+
+    if (answer.includes('notepad-plus-plus.org')) {
+        message = 'การกระทำนี้ปลอดภัย เป็นการดาวน์โหลดจากเว็บไซต์ทางการที่น่าเชื่อถือ';
+        messageColor = 'green';
+    } else {
+        message = 'การกระทำนี้อันตรายมาก! ไฟล์ที่ดาวน์โหลดจากแหล่งที่ไม่เป็นทางการอาจเป็น Trojan ที่แฝงตัวมาเพื่อขโมยข้อมูลหรือควบคุมเครื่องของคุณ';
+        messageColor = 'red';
+    }
+
+    responseBox.innerHTML = message;
+    responseBox.style.color = messageColor;
+    window.parent.postMessage({ answer: answer }, "*");
+  }
+</script>
+
+</body>
+</html>

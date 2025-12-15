@@ -1,0 +1,16 @@
+.pageWrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.container{
+    width: 90%;
+    margin: 50px auto;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}

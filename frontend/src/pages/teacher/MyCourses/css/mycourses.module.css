@@ -1,0 +1,132 @@
+.pageWrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 60%;
+    height: auto;
+    min-height: 750px;
+    border-radius: 12px;
+    margin: 50px auto;
+    background: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.head {
+    width: 90%;
+    margin: 0 auto;
+    margin-bottom: 20px;
+}
+
+.head h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.body {
+    width: 100%;
+    max-height: 700px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.body table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.body table tbody tr {
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.body table tbody td {
+    padding: 15px;
+    vertical-align: middle; 
+    text-align: left; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
+}
+
+.body table tbody tr:hover {
+    cursor: pointer;
+    background: #dddddd;
+}
+
+.body table tbody td:nth-child(1) {
+    display: flex;
+    align-items: center;
+    width: 80%; 
+}
+
+.body table tbody td:nth-child(2){
+    display: flex;
+    justify-content: flex-end;
+    width: 20%;
+}
+
+.body table tbody td img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.add-button {
+    position: fixed;
+    right: 5%;
+    bottom: 5%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 12px 24px;
+    background: linear-gradient(to right, #21D4FD, #2152FF);
+    border-radius: 50px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.add-button img {
+    width: 24px;
+    height: 24px;
+}
+
+.add-button p {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+.add-button:hover {
+    background: linear-gradient(to right, #2152FF, #21D4FD);
+}
+
+.add-button:hover p {
+    opacity: 1;
+    width: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .container{
+        width: 80%;
+    }
+}
